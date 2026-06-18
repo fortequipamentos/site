@@ -7,7 +7,7 @@ export const faq = [
   },
   {
     q: "A Fort entrega os equipamentos?",
-    a: `Sim. Atendemos ${site.city} e região com opção de retirada na loja ou entrega no local da sua obra. Consulte as condições de entrega para a sua cidade pelo WhatsApp.`,
+    a: `Sim. Atendemos ${site.city} e região com opção de retirada na loja ou entrega no local da sua obra. Funcionamos de segunda a sexta, das 8h às 18h. Consulte as condições de entrega para a sua cidade pelo WhatsApp.`,
   },
   {
     q: "Quais equipamentos vocês têm para locação?",

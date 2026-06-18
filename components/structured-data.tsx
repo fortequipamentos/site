@@ -38,12 +38,6 @@ export function StructuredData() {
           opens: "08:00",
           closes: "18:00",
         },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Saturday"],
-          opens: "08:00",
-          closes: "12:00",
-        },
       ],
       knowsAbout: equipment.map((e) => e.name),
     },

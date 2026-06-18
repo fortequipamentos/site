@@ -23,11 +23,16 @@ const equipment = {
   "Vibrador de concreto.png": "vibrador-concreto",
 };
 
+// Cópias diretas (mantêm a cor original)
 const logos = {
   "Logo Azul.png": "logo-azul.png",
-  "Logo branca - Horizontal.png": "logo-branca.png",
   "Ativo 52.png": "logo-preta.png",
 };
+
+// Logo branco gerado invertendo o logo preto (negate só nos canais de cor,
+// preservando a transparência). O arquivo "Logo branca - Horizontal.png" do
+// material original é, na verdade, preto — invisível em fundo escuro.
+const BLACK_LOGO = path.join(LOGO_SRC, "Ativo 52.png");
 
 async function run() {
   await mkdir(EQUIP_OUT, { recursive: true });
@@ -57,16 +62,25 @@ async function run() {
     console.log("logo ->", dest);
   }
 
-  // OG image: white logo on brand-blue background, 1200x630
-  const blueLogo = path.join(LOGO_SRC, "Logo branca - Horizontal.png");
-  if (existsSync(blueLogo)) {
-    const logoBuf = await sharp(blueLogo)
+  // Logo branco de verdade (negate dos canais de cor, mantém alpha)
+  let whiteLogoBuf = null;
+  if (existsSync(BLACK_LOGO)) {
+    whiteLogoBuf = await sharp(BLACK_LOGO)
+      .negate({ alpha: false })
+      .toBuffer();
+    await sharp(whiteLogoBuf).toFile(path.join(LOGO_OUT, "logo-branca.png"));
+    console.log("logo -> logo-branca.png (branco gerado)");
+  }
+
+  // OG image: logo branco sobre fundo azul da marca, 1200x630
+  if (whiteLogoBuf) {
+    const logoForOg = await sharp(whiteLogoBuf)
       .resize({ width: 760, withoutEnlargement: true })
       .toBuffer();
     await sharp({
       create: { width: 1200, height: 630, channels: 4, background: "#2A2270" },
     })
-      .composite([{ input: logoBuf, gravity: "center" }])
+      .composite([{ input: logoForOg, gravity: "center" }])
       .png()
       .toFile("public/og-image.png");
     console.log("og -> public/og-image.png");

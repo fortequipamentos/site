@@ -20,7 +20,7 @@ export function EquipmentCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-fort-blue/10",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-fort-blue/10",
         selected ? "border-fort-yellow ring-2 ring-fort-yellow/50" : "border-fort-blue/10"
       )}
     >

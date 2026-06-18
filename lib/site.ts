@@ -13,7 +13,7 @@ export const site = {
   // Domínio definitivo deve ser ajustado no deploy
   url: "https://www.fortlocadora.com.br",
   email: "contato@fortlocadora.com.br",
-  hours: "Seg a Sex: 8h às 18h • Sáb: 8h às 12h",
+  hours: "Seg a Sex: 8h às 18h",
   // Cidades atendidas (SEO local) — ajustar conforme atuação real
   cities: [
     "Campo Mourão",
