@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  /* Identidade visual Fort */
+  --color-fort-blue: #2a2270;
+  --color-fort-blue-dark: #1e1a52;
+  --color-fort-yellow: #f6c518;
+  --color-fort-yellow-dark: #cf9f00;
+
+  --color-background: #ffffff;
+  --color-foreground: #1e293b;
+
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: color-mix(in oklab, var(--color-fort-blue) 12%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* esconde a setinha padrão do <details> em alguns navegadores */
+summary::-webkit-details-marker {
+  display: none;
+}
